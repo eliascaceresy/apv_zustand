@@ -6,6 +6,7 @@ const PatientsForm = () => {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<PatientDraftType>({
     defaultValues: {
@@ -21,6 +22,7 @@ const PatientsForm = () => {
 
   const onSubmit: SubmitHandler<PatientDraftType> = data => {
     addPatient(data);
+    reset();
   };
 
   return (
