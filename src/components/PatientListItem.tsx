@@ -7,7 +7,7 @@ type PatientListItemProps = {
 };
 
 const PatientListItem = ({ patient }: PatientListItemProps) => {
-  const { deletePatient } = usePatientStore();
+  const { deletePatient, editPatient } = usePatientStore();
 
   return (
     <div className="bg-white shadow-md px-5 py-10 rounded-lg mb-5">
@@ -21,6 +21,7 @@ const PatientListItem = ({ patient }: PatientListItemProps) => {
         <button
           type="button"
           className="py-2 px-10 bg-indigo-600 hover:bg-indigo-700 text-white font-bold uppercase rounded-lg cursor-pointer"
+          onClick={() => editPatient(patient)}
         >
           Editar
         </button>

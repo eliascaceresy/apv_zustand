@@ -1,6 +1,7 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import type { PatientDraftType } from "../types";
 import { usePatientStore } from "../store";
+import { useEffect } from "react";
 
 const PatientsForm = () => {
   const {
@@ -18,10 +19,26 @@ const PatientsForm = () => {
     },
   });
 
-  const { addPatient } = usePatientStore();
+  const { addPatient, patientEditing, updatePatient } = usePatientStore();
+
+  useEffect(() => {
+    reset(
+      patientEditing ?? {
+        name: "",
+        caretaker: "",
+        email: "",
+        date: new Date(),
+        symptoms: "",
+      },
+    );
+  }, [patientEditing, reset]);
 
   const onSubmit: SubmitHandler<PatientDraftType> = data => {
-    addPatient(data);
+    if (patientEditing) {
+      updatePatient({ ...data, id: patientEditing.id });
+    } else {
+      addPatient(data);
+    }
     reset();
   };
 
