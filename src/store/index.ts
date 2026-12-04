@@ -5,6 +5,7 @@ import type { PatientDraftType, PatientType } from "../types";
 type PatientState = {
   patients: PatientType[];
   addPatient: (patient: PatientDraftType) => void;
+  deletePatient: (id: PatientType["id"]) => void;
 };
 
 export const usePatientStore = create<PatientState>(set => ({
@@ -12,6 +13,11 @@ export const usePatientStore = create<PatientState>(set => ({
   addPatient: patient => {
     set(state => ({
       patients: [...state.patients, { ...patient, id: uuidv4() }],
+    }));
+  },
+  deletePatient: id => {
+    set(state => ({
+      patients: state.patients.filter(patient => patient.id !== id),
     }));
   },
 }));
