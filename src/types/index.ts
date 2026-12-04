@@ -1,0 +1,10 @@
+export type PatientType = {
+  id: string;
+  name: string;
+  caretaker: string;
+  email: string;
+  date: Date;
+  symptoms: string;
+};
+
+export type PatientDraftType = Omit<PatientType, "id">;
