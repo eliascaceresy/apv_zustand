@@ -1,5 +1,6 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import type { PatientDraftType } from "../types";
+import { usePatientStore } from "../store";
 
 const PatientsForm = () => {
   const {
@@ -16,8 +17,10 @@ const PatientsForm = () => {
     },
   });
 
+  const { addPatient } = usePatientStore();
+
   const onSubmit: SubmitHandler<PatientDraftType> = data => {
-    console.log(data);
+    addPatient(data);
   };
 
   return (
