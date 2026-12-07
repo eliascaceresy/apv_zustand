@@ -1,4 +1,5 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
+import { toast } from "react-toastify";
 import type { PatientDraftType } from "../types";
 import { usePatientStore } from "../store";
 import { useEffect } from "react";
@@ -39,6 +40,7 @@ const PatientsForm = () => {
     } else {
       addPatient(data);
     }
+    toast.success("Paciente guardado exitosamente!");
     reset();
   };
 
